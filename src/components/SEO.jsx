@@ -31,8 +31,8 @@ export default function SEO({
 
   const siteTitle = isMr ? BUSINESS_META.nameMr : BUSINESS_META.legalName
   const defaultDescription = isMr
-    ? "श्री केशर फॅब्रिकेशन वर्क्स (कोल्हार खुर्द, राहुरी, अहिल्यानगर) — विठ्ठल दिंडी, पालखी व पायी यात्रेसाठी पवित्र रथ निर्माण, जीर्णोद्धार व धातू फॅब्रिकेशन. २५+ वर्षांचा अनुभव."
-    : "Custom-built temple chariots (Rath) for Viththal Dindi, Palkhi & Payi Yatra, restoration, and metal fabrication from Kolhar Khurd, Rahuri, Ahilyanagar across Maharashtra."
+    ? "कोल्हार खुर्द (राहुरी, अहिल्यानगर) येथे विठ्ठल दिंडी व पायी यात्रेसाठी पवित्र रथ निर्माण व धातू फॅब्रिकेशन. २५+ वर्षे अनुभव, १००+ रथ."
+    : "Custom temple chariot (Rath) builders for Viththal Dindi & Payi Yatra in Rahuri, Ahilyanagar. 25+ years experience, 100+ Raths across Maharashtra."
 
   const seoTitle = title
     ? title.includes(siteTitle) || title.includes("Shree Keshar") || title.includes("श्री केशर")
