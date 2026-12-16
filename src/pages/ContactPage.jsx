@@ -1,12 +1,31 @@
+/**
+ * @file src/pages/ContactPage.jsx
+ * @description Contact and Workshop Visit Page.
+ * Features:
+ * - Localized page banner
+ * - Interactive inquiry submission form (`<ContactForm>`) with live email/WhatsApp triggers
+ * - Live Google Maps embedded iframe and one-tap directions link
+ * - Direct contact cards (Phone, WhatsApp, physical workshop address in Kolhar Khurd, Rahuri)
+ * - Dynamic data binding with `AdminContext` for instant reflecting of owner updates
+ */
+
 import PageBanner from "../components/PageBanner"
 import ContactForm from "../components/ContactForm"
 import { useTranslation } from "../i18n/LanguageContext"
 import SEO from "../components/SEO"
+import { ROUTES } from "../data/seoData"
 import { useAdminData } from "../admin/AdminContext"
 import { siteData } from "../data/siteData"
 import { MapPin, Navigation, ExternalLink, Phone, MessageCircle } from "lucide-react"
 
+const routeMeta = ROUTES.find((r) => r.path === "/contact")
+
+/**
+ * ContactPage Component.
+ * @returns {JSX.Element}
+ */
 export default function ContactPage() {
+
   const { t, lang } = useTranslation()
   const adminData = useAdminData()
 
@@ -24,7 +43,12 @@ export default function ContactPage() {
 
   return (
     <main>
-      <SEO title={t("contact.pageTitle")} url="/contact" />
+      <SEO
+        title={isMr ? routeMeta.titleMr : routeMeta.titleEn}
+        description={isMr ? routeMeta.descriptionMr : routeMeta.descriptionEn}
+        image={routeMeta.ogImage}
+        url="/contact"
+      />
       <PageBanner title={t("contact.pageTitle")} subtitle={t("contact.pageSubtitle")} />
       
       {/* Contact Form & Info */}

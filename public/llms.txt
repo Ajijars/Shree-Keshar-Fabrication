@@ -1,0 +1,44 @@
+# Shree Keshar Fabrication Works (श्री केशर फॅब्रिकेशन वर्क्स)
+
+> Custom temple chariot (Rath / रथ) fabrication, heritage chariot restoration, hydraulic braking retrofits, and metal fabrication workshop in Kolhar Khurd, Taluka Rahuri, District Ahilyanagar, Maharashtra, India. Serving Viththal Dindi, Palkhi, and Payi Yatra processions across Maharashtra for 25+ years with 100+ Raths delivered.
+
+## Key Facts
+
+- **Business Name**: Shree Keshar Fabrication Works (श्री केशर फॅब्रिकेशन वर्क्स)
+- **Founders / Owners**: Prabhakar Mhaske (Founder & Master Craftsman) and Harsh Mhaske (Co-Owner)
+- **Experience**: 25+ years, 100+ temple chariots built, 15+ cities served across Maharashtra
+- **Phone / WhatsApp**: +91 96993 71940 (https://wa.me/919699371940)
+- **Email**: shreekesharfabrication@gmail.com
+- **Workshop Address**: Near Pravara Madhyamik Vidyalaya, Kolhar Khurd (Nagar-Manmad Highway), Rahuri, Ahilyanagar, Maharashtra 413710, India
+- **Coordinates**: 19.5146, 74.5316
+- **Google Maps**: https://www.google.com/maps/search/?api=1&query=Shree+Keshar+Fabrication+Works+Kolhar+khurd+Rahuri+Ahilyanagar
+- **Hours**: Daily, 08:00 – 21:00 IST
+- **Languages**: Marathi (मराठी, primary) and English
+- **Service Region**: Pandharpur, Alandi, Dehu, Ahilyanagar, Rahuri, Kolhar Khurd, Nashik, Pune, Mumbai, Thane, Kalyan, Kolhapur, Sangli, Satara, Solapur, Nagpur, and all of Maharashtra
+- **Indicative Price Range**: ₹35,000 - ₹3,00,000+ (online ballpark estimator available on Services page)
+
+## Core Services
+
+- **Rath Nirman (New Rath)** (रथ निर्माण (नवीन रथ)): Complete design and construction of temple chariots for Viththal Dindi, Payi Yatra, and other devotional processions.
+- **Rath Repair & Renovation** (रथ दुरुस्ती व नूतनीकरण): Restore and strengthen existing Rath — structural repairs, wheel work, canopy, and decorative upgrades before yatra season.
+- **Metal & Steel Fabrication** (धातू व स्टील फॅब्रिकेशन): Custom gates, railings, frames, and industrial fabrication work alongside our sacred Rath specialization.
+- **On-Site Yatra Support** (यात्रा सहाय्य (साइटवर)): We travel across Maharashtra for installation, last-minute fixes, and on-ground support during Dindi and Payi Yatra.
+
+## Main Pages
+
+- [Home](https://www.shreekesharfabrication.in/): Overview of Rath fabrication heritage, services preview, testimonials, and quote actions.
+- [Services & Rath Cost Estimator](https://www.shreekesharfabrication.in/services): Detailed services, 4-step workflow, interactive Rath price/timeline estimator, and FAQs.
+- [Gallery](https://www.shreekesharfabrication.in/gallery): Portfolio of 16+ completed silver Om Raths, golden temple chariots, tractor-mounted Dindi Raths, and fabrication work.
+- [About Us](https://www.shreekesharfabrication.in/about): Family legacy, craftsmanship guarantees, FAQs, reviews, and Maharashtra service areas.
+- [Meet the Owners](https://www.shreekesharfabrication.in/owners): Profiles and direct contact for Prabhakar Mhaske and Harsh Mhaske.
+- [Contact & Location](https://www.shreekesharfabrication.in/contact): Inquiry form, phone, WhatsApp, email, and embedded Google Map to the Kolhar Khurd workshop.
+
+## Machine-Readable Resources
+
+- [Full Knowledge Base (llms-full.txt)](https://www.shreekesharfabrication.in/llms-full.txt): Complete bilingual profile, services, pricing tiers, FAQs, gallery catalog, and contact details.
+- [XML Sitemap Index (sitemap.xml)](https://www.shreekesharfabrication.in/sitemap.xml): Primary sitemap index referencing pages and image sitemaps.
+- [XML Pages Sitemap (sitemap-pages.xml)](https://www.shreekesharfabrication.in/sitemap-pages.xml): Canonical page URLs.
+- [XML Image Sitemap (sitemap-images.xml)](https://www.shreekesharfabrication.in/sitemap-images.xml): 20 public workshop, Rath gallery, and owner images with titles and captions.
+- [Plain-Text Sitemap (sitemap.txt)](https://www.shreekesharfabrication.in/sitemap.txt): One canonical URL per line.
+- [HTML Sitemap (sitemap.html)](https://www.shreekesharfabrication.in/sitemap.html): Human- and crawler-friendly directory of pages and photos.
+- [Robots Policy](https://www.shreekesharfabrication.in/robots.txt): Crawler access policy for search engines and AI bots.

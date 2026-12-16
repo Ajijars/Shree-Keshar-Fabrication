@@ -1,45 +1,87 @@
 import { Helmet } from "react-helmet-async"
 import { useTranslation } from "../i18n/LanguageContext"
+import { BUSINESS_META, SITE_URL } from "../data/seoData"
 
-export default function SEO({ title, description, image, url }) {
+function normalizeUrl(path) {
+  if (!path || path === "/") return `${SITE_URL}/`
+  if (path.startsWith("http://") || path.startsWith("https://")) return path
+  const clean = path.startsWith("/") ? path : `/${path}`
+  return `${SITE_URL}${clean}`
+}
+
+function normalizeImage(image) {
+  const chosen = image || BUSINESS_META.defaultOgImage
+  if (chosen.startsWith("http://") || chosen.startsWith("https://")) return chosen
+  const clean = chosen.startsWith("/") ? chosen : `/${chosen}`
+  return `${SITE_URL}${clean}`
+}
+
+export default function SEO({
+  title,
+  description,
+  image,
+  imageAlt,
+  url,
+  keywords,
+  noindex = false,
+  jsonLd = null,
+}) {
   const { lang } = useTranslation()
-  
-  const siteTitle = lang === "mr" ? "श्री केशर फॅब्रिकेशन" : "Shree Keshar Fabrication"
-  const defaultDescription = lang === "mr" 
-    ? "दिंडी यात्रा आणि धार्मिक मिरवणुकीसाठी सानुकूल रथ निर्माण. पंढरपूर, आळंदी, देहू आणि संपूर्ण महाराष्ट्रात सेवा." 
-    : "Custom-built temple chariots (Rath) for Dindi Yatra and religious processions across Maharashtra."
-    
-  const defaultImage = "/images/logo.png" // Use official circular emblem logo
-  const siteUrl = "https://www.shreekesharfabrication.in"
+  const isMr = lang === "mr"
 
-  const seoTitle = title ? `${title} | ${siteTitle}` : siteTitle
+  const siteTitle = isMr ? BUSINESS_META.nameMr : BUSINESS_META.legalName
+  const defaultDescription = isMr
+    ? "श्री केशर फॅब्रिकेशन वर्क्स (कोल्हार खुर्द, राहुरी, अहिल्यानगर) — विठ्ठल दिंडी, पालखी व पायी यात्रेसाठी पवित्र रथ निर्माण, जीर्णोद्धार व धातू फॅब्रिकेशन. २५+ वर्षांचा अनुभव."
+    : "Custom-built temple chariots (Rath) for Viththal Dindi, Palkhi & Payi Yatra, restoration, and metal fabrication from Kolhar Khurd, Rahuri, Ahilyanagar across Maharashtra."
+
+  const seoTitle = title
+    ? title.includes(siteTitle) || title.includes("Shree Keshar") || title.includes("श्री केशर")
+      ? title
+      : `${title} | ${siteTitle}`
+    : siteTitle
   const seoDescription = description || defaultDescription
-  const seoImage = image ? `${siteUrl}${image}` : `${siteUrl}${defaultImage}`
-  const seoUrl = url ? `${siteUrl}${url}` : siteUrl
+  const seoImage = normalizeImage(image)
+  const seoImageAlt = imageAlt || BUSINESS_META.defaultOgImageAlt
+  const seoUrl = normalizeUrl(url)
+  const robotsContent = noindex
+    ? "noindex, nofollow, noarchive"
+    : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
 
   return (
     <Helmet>
-      {/* Standard Meta Tags */}
+      <html lang={isMr ? "mr" : "en"} />
       <title>{seoTitle}</title>
       <meta name="description" content={seoDescription} />
-      
+      {keywords && <meta name="keywords" content={keywords} />}
+      <meta name="robots" content={robotsContent} />
+      <meta name="googlebot" content={robotsContent} />
+      <meta name="bingbot" content={robotsContent} />
+
+      {!noindex && <link rel="canonical" href={seoUrl} />}
+
       {/* Open Graph / Facebook / WhatsApp */}
       <meta property="og:type" content="website" />
       <meta property="og:url" content={seoUrl} />
       <meta property="og:title" content={seoTitle} />
       <meta property="og:description" content={seoDescription} />
       <meta property="og:image" content={seoImage} />
+      <meta property="og:image:alt" content={seoImageAlt} />
       <meta property="og:site_name" content={siteTitle} />
+      <meta property="og:locale" content={isMr ? "mr_IN" : "en_IN"} />
+      <meta property="og:locale:alternate" content={isMr ? "en_IN" : "mr_IN"} />
 
-      {/* Twitter */}
+      {/* Twitter / X Cards */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:url" content={seoUrl} />
       <meta name="twitter:title" content={seoTitle} />
       <meta name="twitter:description" content={seoDescription} />
       <meta name="twitter:image" content={seoImage} />
-      
-      {/* Language */}
-      <html lang={lang === "mr" ? "mr" : "en"} />
+      <meta name="twitter:image:alt" content={seoImageAlt} />
+
+      {/* Optional route-specific JSON-LD structured data */}
+      {jsonLd && (
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+      )}
     </Helmet>
   )
 }

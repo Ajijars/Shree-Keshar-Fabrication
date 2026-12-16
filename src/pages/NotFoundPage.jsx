@@ -1,10 +1,25 @@
+/**
+ * @file src/pages/NotFoundPage.jsx
+ * @description Custom 404 Error Page for unmatched routes.
+ * Provides:
+ * - Bilingual error messaging in Marathi and English
+ * - Helpful recovery action buttons (Return to Home, Direct Workshop Call)
+ * - SEO meta configuration preventing error indexation
+ * - Polished devotional aesthetic aligned with the brand design system
+ */
+
 import { Link } from "react-router-dom"
 import { Home, Sparkles, PhoneCall, HelpCircle } from "lucide-react"
 import { useTranslation } from "../i18n/LanguageContext"
 import SEO from "../components/SEO"
 import { siteData } from "../data/siteData"
 
+/**
+ * NotFoundPage Component.
+ * @returns {JSX.Element}
+ */
 export default function NotFoundPage() {
+
   const { lang } = useTranslation()
   const isMr = lang === "mr"
 
@@ -14,6 +29,7 @@ export default function NotFoundPage() {
         title={isMr ? "पृष्ठ आढळले नाही | ४०४" : "Page Not Found | 404"}
         description={isMr ? "हे पृष्ठ उपलब्ध नाही किंवा हलवले गेले आहे." : "The requested page was not found."}
         url="/404"
+        noindex
       />
       <div className="pattern-overlay absolute inset-0 opacity-10 pointer-events-none" />
 
