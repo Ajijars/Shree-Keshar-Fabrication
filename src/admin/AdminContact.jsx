@@ -15,6 +15,9 @@ export default function AdminContact() {
 
   const handleOwnerChange = (key, field, value) => {
     updateOwner(key, { [field]: value })
+    if (key === "prabhakar" && field === "phone") {
+      updateContact({ phone: value, phone1: value })
+    }
   }
 
   return (

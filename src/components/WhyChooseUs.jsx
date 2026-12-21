@@ -9,7 +9,7 @@ export default function WhyChooseUs({ showHeading = true }) {
   const items = t("whyChooseUs.items")
 
   return (
-    <section className="bg-white py-20 sm:py-28">
+    <section className="border-t border-[#e2d7c5] bg-white py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {showHeading && (
           <SectionHeading
@@ -18,19 +18,21 @@ export default function WhyChooseUs({ showHeading = true }) {
           />
         )}
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item, i) => {
             const Icon = icons[i]
             return (
               <div
                 key={item.title}
-                className="rounded-2xl border border-cream-200 p-6 text-center transition hover:shadow-md"
+                className="rounded-lg border border-[#e2d7c5] bg-[#faf7f2] p-6"
               >
-                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-saffron-500/15 text-saffron-500">
-                  <Icon className="h-6 w-6" />
-                </div>
-                <h3 className="font-display text-lg font-semibold text-maroon-900">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-600">{item.description}</p>
+                <Icon className="h-5 w-5 text-[#825816]" />
+                <h3 className="font-display mt-4 text-lg font-bold text-[#1f1916]">
+                  {item.title}
+                </h3>
+                <p className="font-devanagari mt-2 text-sm leading-relaxed text-[#5a4f45]">
+                  {item.description}
+                </p>
               </div>
             )
           })}

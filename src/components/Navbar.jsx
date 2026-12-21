@@ -1,6 +1,11 @@
+/**
+ * @file src/components/Navbar.jsx
+ * @description Primary desktop and mobile navigation header.
+ */
+
 import { useState, useEffect } from "react"
 import { Link, NavLink, useLocation } from "react-router-dom"
-import { Menu, X, Phone } from "lucide-react"
+import { Menu, X, Phone, MapPin } from "lucide-react"
 import { useTranslation, navRoutes } from "../i18n/LanguageContext"
 import LanguageSwitcher from "./LanguageSwitcher"
 import { useAdminData } from "../admin/AdminContext"
@@ -10,13 +15,15 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { pathname } = useLocation()
-  const { t } = useTranslation()
+  const { t, lang } = useTranslation()
   const adminData = useAdminData()
   const phone = adminData.contact?.phone || adminData.contact?.phone1 || siteData.contact.phone
+  const isMr = lang === "mr"
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener("scroll", onScroll)
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    window.addEventListener("scroll", onScroll, { passive: true })
+    onScroll()
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
@@ -24,49 +31,65 @@ export default function Navbar() {
     setOpen(false)
   }, [pathname])
 
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setOpen(false)
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [open])
+
   const linkClass = ({ isActive }) =>
-    `rounded-xl px-3.5 py-2 text-sm font-medium transition ${
+    `relative px-3 py-2 text-sm font-medium transition-colors ${
       isActive
-        ? "bg-amber-50/90 text-amber-800 font-semibold shadow-2xs border border-amber-200/50"
-        : "text-slate-700 hover:bg-slate-100/80 hover:text-amber-700"
+        ? "text-[#5c1d18] font-semibold after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-[#5c1d18]"
+        : "text-[#4a4139] hover:text-[#1f1916]"
     }`
 
   const mobileLinkClass = ({ isActive }) =>
-    `block rounded-xl px-4 py-3 text-sm font-medium transition ${
-      isActive ? "bg-amber-50 text-amber-800 font-semibold border border-amber-200/40" : "text-slate-700 hover:bg-slate-100"
+    `block rounded-md px-3.5 py-2.5 text-sm font-medium transition-colors ${
+      isActive
+        ? "bg-[#f3eee4] text-[#5c1d18] font-semibold"
+        : "text-[#3a322c] hover:bg-[#faf7f2]"
     }`
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-200 ${
         scrolled
-          ? "bg-white/98 shadow-md border-b border-slate-200/90 backdrop-blur-md"
-          : "bg-white/95 shadow-xs border-b border-slate-200/80 backdrop-blur-md"
+          ? "border-b border-[#e2d7c5] bg-white/98 shadow-[0_2px_12px_rgba(31,25,22,0.06)] backdrop-blur-md"
+          : "border-b border-[#e2d7c5]/80 bg-[#faf7f2]/95 backdrop-blur-md"
       }`}
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <nav
+        aria-label={isMr ? "मुख्य नेव्हिगेशन" : "Primary navigation"}
+        className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6"
+      >
         <Link to="/" className="group flex items-center gap-3">
           <img
             src="/images/logo.png"
-            alt={t("business.shortName")}
-            className="h-11 w-11 rounded-full object-cover border-2 border-amber-500/70 shadow-xs transition group-hover:scale-105 group-hover:border-amber-600 bg-white"
+            alt={t("business.name")}
+            className="h-10 w-10 rounded-full border border-[#c9a76a] bg-white object-cover"
             onError={(e) => {
               e.currentTarget.style.display = "none"
               if (e.currentTarget.nextSibling) e.currentTarget.nextSibling.style.display = "flex"
             }}
           />
-          <div className="hidden h-11 w-11 items-center justify-center rounded-full border-2 border-amber-500/60 bg-gradient-to-br from-amber-50 to-amber-100/60 shadow-xs">
-            <span className="font-display text-lg font-bold text-amber-800">SK</span>
+          <div className="hidden h-10 w-10 items-center justify-center rounded-full border border-[#c9a76a] bg-[#2b1e1a]">
+            <span className="font-display text-sm font-bold text-[#d1a34b]">SK</span>
           </div>
-          <div>
-            <p className="font-display text-base font-bold leading-tight text-slate-900 group-hover:text-amber-800 transition">
+          <div className="leading-tight">
+            <p className="font-display text-base font-bold text-[#1f1916] group-hover:text-[#5c1d18] transition-colors">
               {t("business.shortName")}
             </p>
-            <p className="font-devanagari text-xs font-medium text-amber-700/90">{t("business.tagline")}</p>
+            <p className="font-devanagari text-[11px] font-medium uppercase tracking-wider text-[#825816]">
+              {t("business.tagline")}
+            </p>
           </div>
         </Link>
 
-        <ul className="hidden items-center gap-1.5 lg:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {navRoutes.map((link) => (
             <li key={link.path}>
               <NavLink to={link.path} end={link.path === "/"} className={linkClass}>
@@ -74,16 +97,16 @@ export default function Navbar() {
               </NavLink>
             </li>
           ))}
-          <li className="ml-2">
+          <li className="ml-3">
             <LanguageSwitcher />
           </li>
           <li className="ml-2">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 px-5 py-2 text-sm font-bold text-slate-950 shadow-xs transition-all duration-300 hover:from-amber-400 hover:to-amber-500 hover:shadow-md hover:scale-105"
+              className="inline-flex items-center gap-2 rounded-md bg-[#5c1d18] px-4 py-2 text-sm font-semibold text-[#faf7f2] transition-colors hover:bg-[#471511]"
             >
-              <Phone className="h-4 w-4" />
-              {t("nav.getQuote")}
+              <Phone className="h-3.5 w-3.5" />
+              <span>{t("nav.getQuote")}</span>
             </Link>
           </li>
         </ul>
@@ -92,18 +115,23 @@ export default function Navbar() {
           <LanguageSwitcher compact />
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white p-2 text-slate-800 shadow-2xs hover:bg-amber-50 hover:text-amber-700 transition active:scale-95"
-            onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
+            className="flex h-10 w-10 items-center justify-center rounded-md border border-[#d6c9b4] bg-white text-[#1f1916] transition-colors hover:bg-[#f3eee4]"
+            onClick={() => setOpen((prev) => !prev)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-nav-drawer"
           >
-            {open ? <X className="h-6 w-6 text-amber-700" /> : <Menu className="h-6 w-6" />}
+            {open ? <X className="h-5 w-5 text-[#5c1d18]" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </nav>
 
       {open && (
-        <div className="border-t border-slate-200/90 bg-white/98 px-5 py-5 shadow-2xl backdrop-blur-2xl lg:hidden animate-fade-up">
-          <ul className="flex flex-col gap-1.5">
+        <div
+          id="mobile-nav-drawer"
+          className="border-t border-[#e2d7c5] bg-white px-5 py-4 shadow-lg lg:hidden"
+        >
+          <ul className="flex flex-col gap-1">
             {navRoutes.map((link) => (
               <li key={link.path}>
                 <NavLink to={link.path} end={link.path === "/"} className={mobileLinkClass}>
@@ -111,38 +139,35 @@ export default function Navbar() {
                 </NavLink>
               </li>
             ))}
-            
-            {/* Quick Action Button */}
+
             <li className="pt-3">
               <Link
                 to="/contact"
-                className="btn-interactive flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 px-5 py-3 text-center text-sm font-bold text-slate-950 shadow-md shadow-amber-500/20 active:scale-95"
+                className="flex items-center justify-center gap-2 rounded-md bg-[#5c1d18] px-5 py-3 text-center text-sm font-semibold text-[#faf7f2] transition-colors hover:bg-[#471511]"
               >
                 <Phone className="h-4 w-4" />
                 <span>{t("nav.getQuote")}</span>
               </Link>
             </li>
 
-            {/* Quick Contact Info Strip */}
-            <li className="mt-3 rounded-xl border border-amber-200/60 bg-amber-50/70 p-3 text-center">
-              <p className="font-devanagari text-xs font-semibold text-slate-800">
+            <li className="mt-3 rounded-md border border-[#e2d7c5] bg-[#faf7f2] p-3 text-center">
+              <p className="font-devanagari text-xs font-semibold text-[#1f1916]">
                 {t("business.name")}
               </p>
-              <div className="mt-1 flex items-center justify-center gap-2 text-[12px] font-bold text-amber-900">
+              <div className="mt-1.5 flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-[#5c1d18]">
                 <a
                   href={`tel:${phone.replace(/\s+/g, "")}`}
-                  className="hover:underline hover:text-amber-700"
-                  title="कॉल करा (Call)"
+                  className="inline-flex items-center gap-1 hover:underline"
                 >
-                  📞 {phone}
+                  <Phone className="h-3.5 w-3.5" />
+                  <span>{phone}</span>
                 </a>
-                <span>•</span>
                 <Link
                   to="/contact"
-                  className="hover:underline hover:text-amber-700"
-                  title="स्थान व संपर्क पहा (View Map & Contact)"
+                  className="inline-flex items-center gap-1 hover:underline"
                 >
-                  📍 स्थान व नकाशे
+                  <MapPin className="h-3.5 w-3.5" />
+                  <span>{isMr ? "स्थान व नकाशा" : "Location & Map"}</span>
                 </Link>
               </div>
             </li>

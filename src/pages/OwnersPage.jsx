@@ -2,8 +2,8 @@
  * @file src/pages/OwnersPage.jsx
  * @description Leadership and Founders Page.
  * Spotlights the craftsmen and proprietors of Shree Keshar Fabrication Works:
- * - Prabhakar Keshav Ghogare (Founder & Master Craftsman)
- * - Harsh Prabhakar Ghogare (Co-founder, Modern Technology & Operations Lead)
+ * - Prabhakar Mhaske (Founder & Master Craftsman)
+ * - Harsh Mhaske (Co-Owner & Next Generation Fabrication Lead)
  * Includes their bios, engineering experience, philosophies, and direct contact options.
  */
 

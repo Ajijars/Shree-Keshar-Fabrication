@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import { ArrowRight, CheckCircle2, Shield, Sparkles } from "lucide-react"
+import { ArrowRight, Check } from "lucide-react"
 import { useTranslation } from "../i18n/LanguageContext"
 import { useAdminData } from "../admin/AdminContext"
 
@@ -11,108 +11,91 @@ export default function HomeIntro() {
 
   const highlights = isMr
     ? [
-        "दिंडी व पायी यात्रेसाठी खास डिझाइन",
-        "१००% गॅल्व्हनाइज्ड व हाय-टेन्साइल स्टील",
-        "कस्टम देव्हारा, छत्र व कोरीव काम",
+        "दिंडी व पायी यात्रेसाठी खास रथ डिझाइन",
+        "गॅल्व्हनाइज्ड व हाय-टेन्साइल स्टील चेसिस",
+        "कस्टम देव्हारा, छत्र व पितळी कोरीव काम",
         "वेळेत डिलिव्हरी व संपूर्ण महाराष्ट्रात वाहतूक",
       ]
     : [
-        "Specially designed for Dindi & Payi Yatra",
-        "100% Galvanized & High-Tensile Steel",
-        "Custom Deoghar, Chhatra & Ornamental Art",
-        "Punctual Delivery & Statewide Transport",
+        "Built specifically for Dindi & Payi Yatra routes",
+        "High-tensile, anti-rust structural steel chassis",
+        "Custom Deoghar, canopy & brass ornamentation",
+        "On-time delivery and transport across Maharashtra",
       ]
 
   return (
-    <section className="relative bg-gradient-to-b from-white via-amber-50/20 to-white py-12 sm:py-20 overflow-hidden">
+    <section className="bg-[#faf7f2] py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid items-center gap-10 lg:grid-cols-2">
-          <div className="reveal-from-left">
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-3.5 py-1 text-xs font-bold text-amber-800 shadow-2xs">
-              <Sparkles className="h-3.5 w-3.5 text-amber-600 animate-pulse" />
-              <span className="font-devanagari">{t("home.introAccent")}</span>
-            </div>
-
-            <h2 className="font-display heading-flourish mt-4 text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-6 reveal-from-left">
+            <p className="font-devanagari text-xs font-semibold uppercase tracking-[0.16em] text-[#825816]">
+              {t("home.introAccent")}
+            </p>
+            <h2 className="font-display mt-2 text-2xl font-bold leading-tight text-[#1f1916] sm:text-4xl">
               {t("home.introTitle")}
             </h2>
+            <div className="mt-4 h-[2px] w-12 bg-[#b47b21]" />
 
-            <p className="mt-5 leading-relaxed text-slate-700 font-devanagari text-sm sm:text-base">
+            <p className="font-devanagari mt-5 text-sm leading-relaxed text-[#3a322c] sm:text-base">
               {paragraphs[0]}
             </p>
-            <p className="mt-3 leading-relaxed text-slate-600 font-devanagari text-xs sm:text-sm">
+            <p className="font-devanagari mt-3 text-sm leading-relaxed text-[#5a4f45]">
               {t("home.introP2")}
             </p>
 
-            {/* Key Craftsmanship Pillars */}
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
-              {highlights.map((item, idx) => (
-                <div key={item} className={`flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-800 transition duration-300 hover:text-amber-800 delay-${(idx + 1) * 100}`}>
-                  <CheckCircle2 className="h-4 w-4 text-amber-600 shrink-0" />
+            <ul className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {highlights.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-sm text-[#2f2722]"
+                >
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#5c1d18]" />
                   <span className="font-devanagari">{item}</span>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
 
-            <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-5">
               <Link
                 to="/about"
-                className="btn-interactive inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3.5 text-sm font-bold text-white shadow-xs hover:bg-amber-600 hover:shadow-md active:scale-95"
+                className="inline-flex items-center gap-2 rounded-md bg-[#1f1916] px-6 py-3 text-sm font-semibold text-[#faf7f2] transition-colors hover:bg-[#5c1d18]"
               >
                 <span>{t("common.readMore")}</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="h-4 w-4" />
               </Link>
-
               <Link
                 to="/owners"
-                className="btn-interactive inline-flex items-center justify-center gap-1.5 py-2 text-sm font-bold text-amber-700 hover:text-amber-800 underline-offset-4 hover:underline"
+                className="text-sm font-semibold text-[#5c1d18] underline decoration-[#c9a76a] underline-offset-4 transition-colors hover:text-[#1f1916]"
               >
-                <span>{isMr ? "कारागीरांना भेटा →" : "Meet The Craftsmen →"}</span>
+                {isMr ? "कारागीरांना भेटा" : "Meet the craftsmen"}
               </Link>
             </div>
           </div>
 
-          <div className="relative reveal-from-right mt-4 lg:mt-0">
-            {/* Decorative Gold Glow Backdrop */}
-            <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-amber-400/25 to-amber-200/40 blur-xl -z-10 animate-divine-glow" />
-
-            <div className="pro-card card-shine overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-2.5 sm:p-3 shadow-xl">
-              <div className="img-zoom-container rounded-2xl overflow-hidden aspect-[4/3] relative">
-                {/* Floating Workshop Badge */}
-                <div className="absolute top-3 left-3 z-10 flex items-center gap-2 rounded-full border border-amber-400/50 bg-slate-950/80 px-3 py-1 text-[11px] sm:text-xs font-semibold text-amber-200 backdrop-blur-md shadow-lg">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="font-devanagari">{isMr ? "प्रत्यक्ष कार्यशाळा • निर्मिती" : "Workshop Craftsmanship"}</span>
-                </div>
-
+          <div className="lg:col-span-6 reveal-from-right">
+            <figure className="overflow-hidden rounded-lg border border-[#e2d7c5] bg-white p-2.5 shadow-[0_10px_30px_-20px_rgba(31,25,22,0.3)]">
+              <div className="img-zoom-container aspect-[4/3] overflow-hidden rounded-md bg-[#f3eee4]">
                 <img
                   src={adminData.shopImage || "/images/gallery/rath-8.jpg"}
-                  alt="Shree Keshar Fabrication Workshop"
+                  alt={
+                    isMr
+                      ? "श्री केशर फॅब्रिकेशन कार्यशाळेत तयार झालेला रथ"
+                      : "Completed Rath at Shree Keshar Fabrication Works"
+                  }
                   className="h-full w-full object-cover"
                   loading="lazy"
                 />
-
-                {/* Bottom Photo Overlay */}
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent p-3 pt-6">
-                  <p className="font-devanagari text-xs font-bold text-white">
-                    {isMr ? "श्री विठ्ठल रुक्मिणी रथ — उच्च दर्जाची कोरीव कला" : "Shree Viththal Rukmini Rath — Masterwork"}
-                  </p>
-                </div>
               </div>
-
-              <div className="mt-3 flex items-center justify-between rounded-xl bg-amber-50/80 px-4 py-2.5 border border-amber-200/40">
-                <div className="flex items-center gap-2">
-                  <Shield className="h-4 w-4 text-amber-700" />
-                  <span className="font-devanagari text-xs font-bold text-slate-800">
-                    {isMr ? "अखंड वारकरी परंपरा" : "Sacred Chariot Tradition"}
-                  </span>
-                </div>
-                <span className="text-xs font-bold text-amber-700 font-display">२५+ YRS</span>
-              </div>
-            </div>
+              <figcaption className="flex items-center justify-between px-2 pt-3 pb-1 text-xs text-[#5a4f45]">
+                <span className="font-devanagari font-medium text-[#1f1916]">
+                  {isMr ? "प्रत्यक्ष कार्यशाळा — रथ निर्मिती" : "Workshop floor — Kolhar Khurd, Rahuri"}
+                </span>
+                <span className="font-display font-semibold text-[#825816]">25+ Yrs</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
     </section>
   )
 }
-

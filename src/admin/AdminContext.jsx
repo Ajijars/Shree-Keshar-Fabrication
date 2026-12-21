@@ -95,34 +95,54 @@ const defaultData = {
     },
   },
   social: {
-    facebook: "#",
-    instagram: "#",
-    youtube: "#",
+    facebook: "",
+    instagram: "",
+    youtube: "",
   },
+}
+
+function mergeWithDefaults(incoming = {}) {
+  const mergedGallery = (() => {
+    if (Array.isArray(incoming.gallery) && incoming.gallery.length > 0) {
+      const validPhotos = incoming.gallery.filter(
+        (img) => img && img.src && !img.src.includes("test.png")
+      )
+      if (validPhotos.length >= 16) return validPhotos
+      if (validPhotos.length > 0) {
+        const customSet = new Set(validPhotos.map((p) => p.src))
+        const missingDefaults = DEFAULT_GALLERY_PHOTOS.filter((dp) => !customSet.has(dp.src))
+        return [...validPhotos, ...missingDefaults]
+      }
+    }
+    return DEFAULT_GALLERY_PHOTOS
+  })()
+
+  return {
+    ...defaultData,
+    ...incoming,
+    contact: { ...defaultData.contact, ...(incoming.contact || {}) },
+    hero: { ...defaultData.hero, ...(incoming.hero || {}) },
+    social: { ...defaultData.social, ...(incoming.social || {}) },
+    owners: {
+      prabhakar: { ...defaultData.owners.prabhakar, ...(incoming.owners?.prabhakar || {}) },
+      harsh: { ...defaultData.owners.harsh, ...(incoming.owners?.harsh || {}) },
+    },
+    services:
+      Array.isArray(incoming.services) && incoming.services.length > 0
+        ? incoming.services
+        : defaultData.services,
+    gallery: mergedGallery,
+  }
 }
 
 function loadLocalData() {
   try {
     const stored = localStorage.getItem(STORAGE_KEY)
     if (stored) {
-      const parsed = JSON.parse(stored)
-      let gallery = DEFAULT_GALLERY_PHOTOS
-      if (Array.isArray(parsed.gallery) && parsed.gallery.length > 0) {
-        const validPhotos = parsed.gallery.filter(
-          (img) => img && img.src && !img.src.includes("test.png")
-        )
-        if (validPhotos.length >= 16) {
-          gallery = validPhotos
-        } else if (validPhotos.length > 0) {
-          const customSet = new Set(validPhotos.map((p) => p.src))
-          const missingDefaults = DEFAULT_GALLERY_PHOTOS.filter((dp) => !customSet.has(dp.src))
-          gallery = [...validPhotos, ...missingDefaults]
-        }
-      }
-      return { ...defaultData, ...parsed, gallery }
+      return mergeWithDefaults(JSON.parse(stored))
     }
   } catch {
-    // ignore
+    // ignore corrupt localStorage
   }
   return defaultData
 }
@@ -179,28 +199,9 @@ export function AdminProvider({ children }) {
         if (res.ok) {
           const json = await res.json()
           if (json.data && isMounted) {
-            setData((prev) => {
-              let remoteGallery = DEFAULT_GALLERY_PHOTOS
-              if (Array.isArray(json.data.gallery) && json.data.gallery.length > 0) {
-                const validPhotos = json.data.gallery.filter(
-                  (img) => img && img.src && !img.src.includes("test.png")
-                )
-                if (validPhotos.length >= 16) {
-                  remoteGallery = validPhotos
-                } else if (validPhotos.length > 0) {
-                  const customSet = new Set(validPhotos.map((p) => p.src))
-                  const missingDefaults = DEFAULT_GALLERY_PHOTOS.filter((dp) => !customSet.has(dp.src))
-                  remoteGallery = [...validPhotos, ...missingDefaults]
-                }
-              }
-              return {
-                ...defaultData,
-                ...prev,
-                ...json.data,
-                gallery: remoteGallery,
-              }
-            })
-            localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...defaultData, ...json.data }))
+            const merged = mergeWithDefaults(json.data)
+            setData(merged)
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(merged))
           }
         }
       } catch (err) {
@@ -226,7 +227,7 @@ export function AdminProvider({ children }) {
     if (isAuthenticated) {
       const timeout = setTimeout(async () => {
         try {
-          await fetch(`${API_BASE}/data`, {
+          const saveRes = await fetch(`${API_BASE}/data`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -234,8 +235,12 @@ export function AdminProvider({ children }) {
             },
             body: JSON.stringify({ data }),
           })
+          if (!saveRes.ok) {
+            toast.error("बदल सर्व्हरवर जतन होऊ शकले नाहीत. कृपया पुन्हा लॉगिन करा. (Cloud save failed)")
+          }
         } catch (err) {
           console.error("Failed to save data to AWS:", err)
+          toast.error("सर्व्हरशी संपर्क होऊ शकला नाही. बदल फक्त स्थानिक सेव्ह झाले. (Offline)")
         }
       }, 500)
 
@@ -387,17 +392,24 @@ export function AdminProvider({ children }) {
       finalSrc = await uploadImage(finalSrc, `rath_${Date.now()}.jpg`)
     }
 
+    const allowedCategories = ["rath", "yatra", "fabrication"]
+    const category = allowedCategories.includes(imageData.category) ? imageData.category : "rath"
+    const uniqueId = typeof crypto !== "undefined" && crypto.randomUUID
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2, 11)}`
+
     setData((prev) => ({
       ...prev,
       gallery: [
         ...prev.gallery,
         {
-          id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+          id: uniqueId,
           src: finalSrc,
           captionEn: imageData.captionEn || "Rath Work",
           captionMr: imageData.captionMr || "रथ काम",
           altEn: imageData.altEn || "Rath fabrication",
           altMr: imageData.altMr || "रथ फॅब्रिकेशन",
+          category,
           createdAt: new Date().toISOString(),
         },
       ],

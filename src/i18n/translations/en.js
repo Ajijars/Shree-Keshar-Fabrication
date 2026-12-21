@@ -1,9 +1,22 @@
+/**
+ * @file src/i18n/translations/en.js
+ * @description English (EN) language dictionary for Shree Keshar Fabrication.
+ * Provides localized copy for:
+ * - Navigation links, call-to-actions, and button labels
+ * - Hero section, value propositions, and devotional messaging
+ * - Service listings, features, specifications, and workflows
+ * - Estimator tool labels and pricing parameters
+ * - Testimonials, FAQs, and contact forms
+ * - SEO meta tags (title, description, keywords, Open Graph)
+ */
+
 export default {
   lang: {
     en: "English",
     mr: "मराठी",
     switch: "Language",
   },
+
 
   nav: {
     home: "Home",
@@ -53,7 +66,7 @@ export default {
     servicesSubtitle: "Rath building is our heart — fabrication is our craft.",
     highlightsAccent: "Why Choose Us",
     highlightsTitle: "Why Devotees Trust Us",
-    ctaDevotional: "🙏 Jai Jai Ram Krishna Hari",
+    ctaDevotional: "Jai Jai Ram Krishna Hari",
     ctaTitle: "Explore More",
     ctaSubtitle: "Browse our gallery, meet the team, or reach out for your next Rath project.",
     ctaGallery: "View Our Work",
@@ -243,7 +256,7 @@ export default {
     sectionSubtitle: "Tell us about your Rath or fabrication need — we'll get back to you soon",
     getInTouch: "Get in Touch",
     getInTouchDesc: "Call or message us for Rath quotes, repairs, or general fabrication work.",
-    devotional: "🙏 Vitthal Vitthal · Jai Hari Vitthal",
+    devotional: "Vitthal Vitthal · Jai Hari Vitthal",
     demoNote:
       "Contact us for Rath quotes, repairs, or custom fabrication work.",
     thankYou: "Thank You!",
@@ -303,7 +316,7 @@ export default {
     quickLinks: "Quick Links",
     contact: "Contact",
     followUs: "Follow Us",
-    devotional: "🙏 Pandharicha Warkari · Vitthal Rakhumai",
+    devotional: "Pandharicha Warkari · Vitthal Rakhumai",
     copyright: "All rights reserved.",
     ownersLine: "Prabhakar Mhaske & Harsh Mhaske · Rath & Fabrication · Maharashtra",
   },

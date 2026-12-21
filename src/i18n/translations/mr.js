@@ -1,9 +1,22 @@
+/**
+ * @file src/i18n/translations/mr.js
+ * @description Marathi (MR) language dictionary for Shree Keshar Fabrication.
+ * Primary localization file containing authentic Marathi copy for:
+ * - Navigation links, headers, subheadings, and action buttons
+ * - Devotional poetry, abhang lines (Sant Tukaram, Sant Dnyaneshwar), and Varkari culture
+ * - Detailed descriptions of traditional rath craft, metal fabrication, and mandir services
+ * - Interactive Rath Estimator cost calculator labels and dropdown options
+ * - Customer testimonials from temple trusts and bhajan mandals
+ * - Frequently asked questions (FAQs) and localized inquiry forms
+ */
+
 export default {
   lang: {
     en: "English",
     mr: "मराठी",
     switch: "Language",
   },
+
 
   nav: {
     home: "मुख्यपृष्ठ",
@@ -53,13 +66,13 @@ export default {
     servicesSubtitle: "रथ निर्माण हे आमचे हृदय — फॅब्रिकेशन ही आमची कला.",
     highlightsAccent: "आम्हालाच का निवडा",
     highlightsTitle: "भक्त का आमच्यावर विश्वास ठेवतात",
-    ctaDevotional: "🙏 जय जय राम कृष्ण हरी",
+    ctaDevotional: "जय जय राम कृष्ण हरी",
     ctaTitle: "अधिक पहा",
     ctaSubtitle: "आमची कामे, मालक आणि संपर्क — तुमच्या पुढच्या रथ प्रकल्पासाठी.",
     ctaGallery: "आमची कामे पहा",
     ctaGalleryDesc: "रथ निर्माण, दिंडी व पायी यात्रा प्रकल्प",
     ctaOwners: "मालकांना भेटा",
-    ctaOwnersDesc: "प्रभाकर व हर्ष म्हसке — वडील व मुलगा कारागीर",
+    ctaOwnersDesc: "प्रभाकर व हर्ष म्हसके — वडील व मुलगा कारागीर",
     ctaContact: "चौकशी करा",
     ctaContactDesc: "तुमच्या रथ किंवा फॅब्रिकेशन गरजेबद्दल सांगा",
   },
@@ -130,7 +143,7 @@ export default {
       {
         title: "फॅब्रिकेशन व बांधकाम",
         description:
-          "आमच्या कार्यशाळेत अचूकतेने रथ तयार — संरचनात्मक काम, धातू फ्रेमिंग आणि अंतिम फinish.",
+          "आमच्या कार्यशाळेत अचूकतेने रथ तयार — संरचनात्मक काम, धातू फ्रेमिंग आणि अंतिम फिनिश.",
       },
       {
         title: "वितरण व यात्रा सहाय्य",
@@ -239,7 +252,7 @@ export default {
     sectionSubtitle: "तुमच्या रथ किंवा फॅब्रिकेशन गरजेबद्दल सांगा — आम्ही लवकर परत कॉल करू",
     getInTouch: "संपर्क साधा",
     getInTouchDesc: "रथ कोटेशन, दुरुस्ती किंवा सामान्य फॅब्रिकेशनसाठी कॉल किंवा मेसेज करा.",
-    devotional: "🙏 विठ्ठल विठ्ठल · जय हरी विठ्ठल",
+    devotional: "विठ्ठल विठ्ठल · जय हरी विठ्ठल",
     demoNote: "रथ कोटेशन, दुरुस्ती किंवा सानुकूल फॅब्रिकेशनसाठी संपर्क साधा.",
     thankYou: "धन्यवाद!",
     thankYouDesc:
@@ -298,7 +311,7 @@ export default {
     quickLinks: "द्रुत दुवे",
     contact: "संपर्क",
     followUs: "आम्हाला फॉलो करा",
-    devotional: "🙏 पंढरीचा वारकरी · विठ्ठल रखुमाई",
+    devotional: "पंढरीचा वारकरी · विठ्ठल रखुमाई",
     copyright: "सर्व हक्क राखीव.",
     ownersLine: "प्रभाकर म्हसके व हर्ष म्हसके · रथ व फॅब्रिकेशन · महाराष्ट्र",
   },

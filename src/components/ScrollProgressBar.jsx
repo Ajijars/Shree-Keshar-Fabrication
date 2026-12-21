@@ -1,3 +1,8 @@
+/**
+ * @file src/components/ScrollProgressBar.jsx
+ * @description Minimal top reading progress bar synced with scroll position.
+ */
+
 import { useState, useEffect } from "react"
 
 export default function ScrollProgressBar() {
@@ -9,8 +14,7 @@ export default function ScrollProgressBar() {
     const updateScrollProgress = () => {
       const scrollTop = window.scrollY || document.documentElement.scrollTop
       const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight
-      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0
-      setScrollProgress(progress)
+      setScrollProgress(docHeight > 0 ? (scrollTop / docHeight) * 100 : 0)
       ticking = false
     }
 
@@ -28,12 +32,9 @@ export default function ScrollProgressBar() {
   }, [])
 
   return (
-    <div
-      aria-hidden="true"
-      className="fixed left-0 top-0 z-[60] h-1 w-full bg-slate-100/40 pointer-events-none"
-    >
+    <div aria-hidden="true" className="fixed left-0 top-0 z-[60] h-[2px] w-full pointer-events-none">
       <div
-        className="h-full bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 shadow-[0_0_12px_rgba(245,158,11,0.6)] transition-all duration-100 ease-out"
+        className="h-full bg-[#b47b21] transition-all duration-75 ease-out"
         style={{ width: `${scrollProgress}%` }}
       />
     </div>

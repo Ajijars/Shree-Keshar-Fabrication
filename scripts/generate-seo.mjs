@@ -304,6 +304,10 @@ function generateLlmsFullTxt() {
     .map((s) => `- ${s.label}: ×${s.multiplier} multiplier (typical build time: ${s.timeline})`)
     .join("\n")
 
+  const mountingsSection = (ESTIMATOR_SUMMARY.mountings || [])
+    .map((m) => `- ${m.label}: +₹${m.priceInr.toLocaleString("en-IN")}`)
+    .join("\n")
+
   const addOnsSection = ESTIMATOR_SUMMARY.addOns
     .map((a) => `- ${a.label}: +₹${a.priceInr.toLocaleString("en-IN")}`)
     .join("\n")
@@ -382,13 +386,16 @@ ${processSection}
 
 ${ESTIMATOR_SUMMARY.note}
 
-Formula: \`Estimated Total = round(basePrice × sizeMultiplier + selectedAddOns)\`
+Formula: \`Estimated Total = round(basePrice × sizeMultiplier + mountingCost + selectedAddOns)\`
 
 ### Base Rath Types
 ${typesSection}
 
 ### Size Multipliers & Build Timelines
 ${sizesSection}
+
+### Chassis / Mounting Options
+${mountingsSection}
 
 ### Optional Features & Add-Ons
 ${addOnsSection}

@@ -1,17 +1,24 @@
+/**
+ * @file src/index.css
+ * @description Design system and global stylesheet for Shree Keshar Fabrication Works.
+ * Palette inspired by Maharashtrian temple craft: warm teak charcoal, sacred maroon,
+ * hammered temple brass, antique ivory, and hairline sandstone borders.
+ */
+
 @import "tailwindcss";
 
 @theme {
-  --color-maroon-950: #0f172a; /* Slate 900 */
-  --color-maroon-900: #1e293b; /* Slate 800 */
-  --color-maroon-800: #334155; /* Slate 700 */
-  --color-maroon-700: #475569; /* Slate 600 */
-  --color-saffron-500: #f59e0b; /* Amber 500 */
-  --color-saffron-400: #fbbf24; /* Amber 400 */
-  --color-gold-500: #d97706;   /* Amber 600 */
-  --color-gold-400: #f59e0b;   /* Amber 500 */
-  --color-cream-50: #fcfbf9;   /* Crisp clean warm white */
-  --color-cream-100: #f8f7f4;  /* Soft light background */
-  --color-cream-200: #f1efe9;  /* Light border accent */
+  --color-maroon-950: #1f1916; /* Warm teak charcoal */
+  --color-maroon-900: #2b1e1a; /* Deep rosewood */
+  --color-maroon-800: #5c1d18; /* Sacred kumkum maroon */
+  --color-maroon-700: #75271f; /* Terracotta maroon */
+  --color-saffron-500: #b47b21; /* Hammered brass */
+  --color-saffron-400: #cb9436; /* Warm antique brass */
+  --color-gold-500: #9a6518;    /* Deep aged gold */
+  --color-gold-400: #d1a34b;    /* Soft brass highlight */
+  --color-cream-50: #faf7f2;    /* Warm antique ivory */
+  --color-cream-100: #f3eee4;   /* Sandstone tint */
+  --color-cream-200: #e2d7c5;   /* Hairline warm border */
   --font-display: "Playfair Display", Georgia, serif;
   --font-body: "Poppins", system-ui, sans-serif;
   --font-devanagari: "Noto Sans Devanagari", "Poppins", sans-serif;
@@ -27,26 +34,30 @@ body {
   margin: 0;
   font-family: var(--font-body);
   background-color: var(--color-cream-50);
-  color: #1e293b;
+  color: #1f1916;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   max-width: 100%;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Fast tap response & eliminate 300ms mobile delay */
-button, a, input, select, textarea {
+button,
+a,
+input,
+select,
+textarea {
   touch-action: manipulation;
 }
 
-/* Prevent unwanted iOS Safari auto-zoom on input focus */
+/* Prevent iOS Safari auto-zoom on form focus */
 @media (max-width: 768px) {
-  input, select, textarea {
+  input,
+  select,
+  textarea {
     font-size: 16px !important;
   }
 }
 
-/* Hide scrollbar for horizontally scrollable tabs on mobile */
 .no-scrollbar::-webkit-scrollbar,
 .scrollbar-none::-webkit-scrollbar {
   display: none;
@@ -57,13 +68,6 @@ button, a, input, select, textarea {
   scrollbar-width: none;
 }
 
-.pb-safe {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-.pt-safe {
-  padding-top: env(safe-area-inset-top, 0px);
-}
-
 .font-devanagari {
   font-family: var(--font-devanagari);
 }
@@ -72,301 +76,137 @@ button, a, input, select, textarea {
   font-family: var(--font-display);
 }
 
-/* Refined subtle golden pattern overlay */
-.pattern-overlay {
-  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d97706' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-}
-
-/* Custom Sleek Scrollbar */
+/* Refined thin scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f8fafc;
+  background: #f3eee4;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 9999px;
+  background: #c8bba6;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #f59e0b;
+  background: #9a6518;
 }
 
+/* Subtle editorial card hover */
+.pro-card {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.pro-card:hover {
+  border-color: #c9a76a;
+  box-shadow: 0 8px 24px -14px rgba(31, 25, 22, 0.2);
+}
+
+/* Calm image hover scale */
+.img-zoom-container {
+  overflow: hidden;
+}
+.img-zoom-container img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.img-zoom-container:hover img {
+  transform: scale(1.04);
+}
+
+/* Subtle section entrance */
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
-
 .animate-fade-up {
-  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-.animate-float {
-  animation: float 4s ease-in-out infinite;
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4);
-  }
-  50% {
-    box-shadow: 0 0 0 14px rgba(245, 158, 11, 0);
-  }
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 2.5s infinite;
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.shimmer-badge {
-  background: linear-gradient(90deg, rgba(245, 158, 11, 0.15) 0%, rgba(251, 191, 36, 0.35) 50%, rgba(245, 158, 11, 0.15) 100%);
-  background-size: 200% 100%;
-  animation: shimmer 3s infinite;
-}
-
-@keyframes ticker {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.animate-ticker {
-  animation: ticker 32s linear infinite;
-}
-
-@media (max-width: 640px) {
-  .animate-ticker {
-    animation-duration: 22s;
-  }
-}
-
-.text-gradient-gold {
-  background: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #d97706 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-shadow-hero {
-  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.65), 0 1px 4px rgba(0, 0, 0, 0.4);
-}
-
-.heading-flourish {
-  position: relative;
-  display: inline-block;
-}
-.heading-flourish::after {
-  content: "";
-  position: absolute;
-  bottom: -6px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 48px;
-  height: 3px;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, transparent, #f59e0b, transparent);
-  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.is-revealed .heading-flourish::after {
-  width: 96px;
-}
-
-/* Glassmorphism & High-End Card Utilities */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(226, 232, 240, 0.85);
-}
-
-.glass-gold-card {
-  background: linear-gradient(135deg, rgba(255, 251, 235, 0.95) 0%, rgba(254, 243, 199, 0.6) 100%);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(245, 158, 11, 0.25);
-}
-
-.gold-glow {
-  box-shadow: 0 10px 30px -8px rgba(217, 119, 6, 0.25);
-}
-
-/* Interactive Card Lift */
-.pro-card {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
-}
-.pro-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 35px -10px rgba(217, 119, 6, 0.16), 0 8px 16px -6px rgba(15, 23, 42, 0.08);
-  border-color: rgba(245, 158, 11, 0.5);
-}
-
-/* Card Shine Beam Effect on Hover */
-.card-shine {
-  position: relative;
-  overflow: hidden;
-}
-.card-shine::after {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -75%;
-  width: 25%;
-  height: 200%;
-  background: linear-gradient(
-    to right,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.35) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  transform: rotate(25deg);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-.card-shine:hover::after {
-  opacity: 1;
-  animation: shine-sweep 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes shine-sweep {
-  0% {
-    left: -75%;
-  }
-  100% {
-    left: 140%;
-  }
-}
-
-/* Smooth Image Scale Container */
-.img-zoom-container {
-  overflow: hidden;
-}
-.img-zoom-container img {
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.img-zoom-container:hover img {
-  transform: scale(1.08);
-}
-
-/* Scroll-Driven Viewport Entrance Animations */
-.reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-.reveal-on-scroll.is-revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-from-left {
-  opacity: 0;
-  transform: translateX(-32px);
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-.reveal-from-left.is-revealed {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.reveal-from-right {
-  opacity: 0;
-  transform: translateX(32px);
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-.reveal-from-right.is-revealed {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.reveal-zoom {
-  opacity: 0;
-  transform: scale(0.92);
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-.reveal-zoom.is-revealed {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* Stagger Delays for Cascade Entrances */
-.delay-100 { transition-delay: 100ms; }
-.delay-200 { transition-delay: 200ms; }
-.delay-300 { transition-delay: 300ms; }
-.delay-400 { transition-delay: 400ms; }
-.delay-500 { transition-delay: 500ms; }
-.delay-600 { transition-delay: 600ms; }
-
-/* Micro-Interaction Button Styles */
-.btn-interactive {
-  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease, background-color 0.25s ease;
-}
-.btn-interactive:hover {
-  transform: translateY(-2px) scale(1.02);
-}
-.btn-interactive:active {
-  transform: translateY(1px) scale(0.97);
-}
-
-/* Subtle Divine Aura & Ambient Breathing Effect */
-@keyframes divine-glow {
-  0%, 100% {
-    opacity: 0.35;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.65;
-    transform: scale(1.06);
-  }
-}
-.animate-divine-glow {
-  animation: divine-glow 5s ease-in-out infinite;
-}
-
-/* Smooth Lightbox Modal Animation */
 @keyframes modal-pop {
-  0% {
+  from {
     opacity: 0;
-    transform: scale(0.94) translateY(12px);
+    transform: scale(0.97) translateY(8px);
   }
-  100% {
+  to {
     opacity: 1;
     transform: scale(1) translateY(0);
   }
 }
 .animate-modal-pop {
-  animation: modal-pop 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: modal-pop 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+.reveal-on-scroll,
+.reveal-from-left,
+.reveal-from-right,
+.reveal-zoom {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-on-scroll.is-revealed,
+.reveal-from-left.is-revealed,
+.reveal-from-right.is-revealed,
+.reveal-zoom.is-revealed {
+  opacity: 1;
+  transform: none;
+}
 
+.delay-100 { transition-delay: 60ms; }
+.delay-150 { transition-delay: 80ms; }
+.delay-200 { transition-delay: 110ms; }
+.delay-300 { transition-delay: 150ms; }
+.delay-400 { transition-delay: 190ms; }
+.delay-500 { transition-delay: 230ms; }
+.delay-600 { transition-delay: 270ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-on-scroll,
+  .reveal-from-left,
+  .reveal-from-right,
+  .reveal-zoom {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-fade-up,
+  .animate-modal-pop {
+    animation: none;
+  }
+  .img-zoom-container img {
+    transition: none;
+  }
+}
+
+/* Clean print stylesheet for Estimator Quotation Sheet */
+@media print {
+  header,
+  footer,
+  nav,
+  aside,
+  .no-print,
+  button[aria-label="Scroll to top"] {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  #estimator {
+    border: none !important;
+    padding: 0 !important;
+  }
+  #estimator .print-quote-sheet {
+    box-shadow: none !important;
+    border: 1px solid #333 !important;
+  }
+}

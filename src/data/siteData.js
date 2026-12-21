@@ -1,8 +1,17 @@
 /**
- * Non-translatable site config — contact, images, social links.
- * All user-facing text lives in src/i18n/translations/
+ * @file src/data/siteData.js
+ * @description Static, language-agnostic core business configuration.
+ * Stores constant values such as:
+ * - Contact information (direct phone number, WhatsApp link, email, physical workshop address, Google Maps link)
+ * - Workshop proprietors / owners contact and headshot image paths
+ * - Social media links (Facebook, Instagram, YouTube)
+ * - Local fallback image assets and gallery photo path arrays
+ *
+ * (Note: Translatable strings and bilingual copy reside in `src/i18n/translations/`).
  */
+
 export const siteData = {
+
   contact: {
     phone: "+91 96993 71940",
     whatsapp: "919699371940",
@@ -23,16 +32,16 @@ export const siteData = {
   },
 
   social: {
-    facebook: "#",
-    instagram: "#",
-    youtube: "#",
+    facebook: "",
+    instagram: "",
+    youtube: "",
   },
 
   images: {
     hero: "/images/hero.jpg",
     logo: "/images/logo.png",
-    shop: "/images/shop.jpg",
-    about: "/images/about.jpg",
+    shop: "/images/gallery/rath-7.jpg",
+    about: "/images/gallery/rath-8.jpg",
     gallery: [
       "/images/gallery/rath-1.jpg",
       "/images/gallery/rath-2.jpg",
@@ -51,7 +60,7 @@ export const siteData = {
       "/images/gallery/rath-15.jpg",
       "/images/gallery/rath-16.jpg",
     ],
-    devotional: "/images/devotional.jpg",
+    devotional: "/images/hero.jpg",
   },
 
   ownerKeys: ["prabhakar", "harsh"],

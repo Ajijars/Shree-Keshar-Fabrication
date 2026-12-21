@@ -1,6 +1,6 @@
 # Shree Keshar Fabrication Works (श्री केशर फॅब्रिकेशन वर्क्स) — Full Knowledge Base
 
-> Last Updated: 2026-12-16
+> Last Updated: 2026-12-21
 > Official Website: https://www.shreekesharfabrication.in/
 > Summary Index: https://www.shreekesharfabrication.in/llms.txt
 
@@ -80,7 +80,7 @@ Beyond Rath, we undertake general metal and steel fabrication — gates, structu
 
 Ballpark estimates shown on /services#estimator; final quotation depends on customization, steel prices, and transport.
 
-Formula: `Estimated Total = round(basePrice × sizeMultiplier + selectedAddOns)`
+Formula: `Estimated Total = round(basePrice × sizeMultiplier + mountingCost + selectedAddOns)`
 
 ### Base Rath Types
 - Dindi Yatra Palkhi Rath (दिंडी यात्रा पालखी रथ): starting base ₹75,000
@@ -92,6 +92,11 @@ Formula: `Estimated Total = round(basePrice × sizeMultiplier + selectedAddOns)`
 - Small (6 - 8 ft): ×1 multiplier (typical build time: 2 - 3 weeks)
 - Medium (10 - 12 ft): ×1.35 multiplier (typical build time: 3 - 4 weeks)
 - Large (14+ ft): ×1.8 multiplier (typical build time: 4 - 6 weeks)
+
+### Chassis / Mounting Options
+- Tractor Mount (with coupling): +₹0
+- Pickup / Mini-Truck Frame: +₹8,000
+- Hand-Pulled Temple Wheels: +₹12,000
 
 ### Optional Features & Add-Ons
 - LED Lighting & Battery Setup: +₹15,000
@@ -158,9 +163,9 @@ Formula: `Estimated Total = round(basePrice × sizeMultiplier + selectedAddOns)`
 
 ## Public Website URLs
 
-- [Home (मुख्यपृष्ठ)](https://www.shreekesharfabrication.in/): Custom temple chariot (Rath) builders for Viththal Dindi, Palkhi & Payi Yatra in Kolhar Khurd, Rahuri, Ahilyanagar. 25+ years experience, 100+ Raths delivered across Maharashtra.
-- [About Us (आमच्याबद्दल)](https://www.shreekesharfabrication.in/about): A family-run Rath fabrication workshop in Kolhar Khurd, Rahuri, Ahilyanagar led by Prabhakar and Harsh Mhaske. Learn our legacy, service areas, and FAQs.
-- [Services (सेवा)](https://www.shreekesharfabrication.in/services): New temple Rath fabrication, heritage chariot restoration, hydraulic disc brakes, metal fabrication, on-site Yatra support, and an interactive Rath cost estimator.
-- [Gallery (कामे व गॅलरी)](https://www.shreekesharfabrication.in/gallery): Browse completed silver Om Raths, golden temple chariots, tractor-mounted Dindi Raths, and custom metal fabrication projects delivered across Maharashtra.
-- [Owners (मालक)](https://www.shreekesharfabrication.in/owners): Meet founder & master craftsman Prabhakar Mhaske and co-owner Harsh Mhaske — the father-and-son team behind Shree Keshar Fabrication Works.
-- [Contact (संपर्क)](https://www.shreekesharfabrication.in/contact): Call or WhatsApp +91 96993 71940 for Rath quotes, repairs, or fabrication. Workshop: Near Pravara Madhyamik Vidyalaya, Kolhar Khurd, Rahuri, Ahilyanagar, Maharashtra 413710.
+- [Home (मुख्यपृष्ठ)](https://www.shreekesharfabrication.in/): Custom temple chariot (Rath) builders for Viththal Dindi & Payi Yatra in Rahuri, Ahilyanagar. 25+ years experience, 100+ Raths across Maharashtra.
+- [About Us (आमच्याबद्दल)](https://www.shreekesharfabrication.in/about): Family-run Rath fabrication workshop in Kolhar Khurd, Rahuri, Ahilyanagar led by Prabhakar and Harsh Mhaske. 25+ years legacy, service areas & FAQs.
+- [Services (सेवा)](https://www.shreekesharfabrication.in/services): New Rath fabrication, restoration, hydraulic disc brakes, metal work & on-site Yatra support. Use our interactive Rath cost estimator online.
+- [Gallery (कामे व गॅलरी)](https://www.shreekesharfabrication.in/gallery): View 16+ completed silver Om Raths, golden temple chariots, tractor-mounted Dindi Raths & metal fabrication projects across Maharashtra.
+- [Owners (मालक)](https://www.shreekesharfabrication.in/owners): Meet founder Prabhakar Mhaske and co-owner Harsh Mhaske — the father-and-son team leading Shree Keshar Fabrication Works in Ahilyanagar.
+- [Contact (संपर्क)](https://www.shreekesharfabrication.in/contact): Call or WhatsApp +91 96993 71940 for Rath quotes & repairs. Workshop: Kolhar Khurd, Rahuri, Ahilyanagar, Maharashtra 413710.

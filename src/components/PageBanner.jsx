@@ -1,24 +1,21 @@
-export default function PageBanner({ title, subtitle }) {
+export default function PageBanner({ title, subtitle, eyebrow }) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-amber-50/80 via-white to-amber-50/40 pt-32 pb-16 sm:pt-36 sm:pb-20 border-b border-amber-200/50">
-      <div className="pattern-overlay absolute inset-0 opacity-10" />
-      <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-amber-400/10 blur-3xl" />
-      <div className="absolute -bottom-10 -left-10 h-48 w-48 rounded-full bg-amber-500/10 blur-3xl" />
-
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <h1 className="font-display text-3xl font-bold text-slate-900 sm:text-4xl lg:text-5xl">
+    <section className="border-b border-[#3b2f28] bg-[#1f1916] pb-12 pt-28 text-[#faf7f2] sm:pb-16 sm:pt-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {eyebrow && (
+          <p className="font-devanagari text-xs font-semibold uppercase tracking-[0.16em] text-[#d1a34b]">
+            {eyebrow}
+          </p>
+        )}
+        <h1 className="font-display mt-2 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
           {title}
         </h1>
+        <div className="mt-4 h-[2px] w-14 bg-[#b47b21]" />
         {subtitle && (
-          <p className="font-devanagari mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+          <p className="font-devanagari mt-4 max-w-2xl text-sm leading-relaxed text-[#cfc2b0] sm:text-base">
             {subtitle}
           </p>
         )}
-        <div className="mt-6 flex items-center gap-2">
-          <span className="h-px w-12 bg-amber-500/60" />
-          <span className="text-amber-600">✦</span>
-          <span className="h-px w-12 bg-amber-500/60" />
-        </div>
       </div>
     </section>
   )

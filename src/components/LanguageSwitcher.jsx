@@ -1,4 +1,8 @@
-import { Languages } from "lucide-react"
+/**
+ * @file src/components/LanguageSwitcher.jsx
+ * @description Compact bilingual toggle between Marathi ('mr') and English ('en').
+ */
+
 import { useTranslation } from "../i18n/LanguageContext"
 
 export default function LanguageSwitcher({ compact = false }) {
@@ -6,20 +10,22 @@ export default function LanguageSwitcher({ compact = false }) {
 
   return (
     <div
-      className="flex items-center gap-1 rounded-full border border-slate-200/90 bg-slate-50/90 p-1 shadow-xs"
+      className="inline-flex items-center rounded-md border border-[#d6c9b4] bg-[#faf7f2] p-0.5"
       role="group"
       aria-label={t("lang.switch")}
     >
-      {!compact && <Languages className="ml-2 hidden h-4 w-4 text-amber-700/80 sm:block" />}
-      {(["mr", "en"]).map((code) => (
+      {["mr", "en"].map((code) => (
         <button
           key={code}
           type="button"
           onClick={() => setLang(code)}
-          className={`rounded-full transition ${compact ? "px-2.5 py-1 text-[11px]" : "px-3 py-1.5 text-xs"} font-semibold ${
+          aria-pressed={lang === code}
+          className={`rounded-sm transition-colors font-semibold ${
+            compact ? "px-2 py-1 text-[11px]" : "px-2.5 py-1 text-xs"
+          } ${
             lang === code
-              ? "bg-amber-500 text-slate-950 shadow-xs font-bold"
-              : "text-slate-600 hover:bg-slate-200/60 hover:text-slate-900"
+              ? "bg-[#1f1916] text-[#faf7f2]"
+              : "text-[#5a4f45] hover:text-[#1f1916]"
           }`}
         >
           {code === "mr" ? "मराठी" : "EN"}

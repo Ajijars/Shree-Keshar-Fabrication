@@ -95,6 +95,11 @@ export const ESTIMATOR_SUMMARY = {
     { label: "Medium (10 - 12 ft)", multiplier: 1.35, timeline: "3 - 4 weeks" },
     { label: "Large (14+ ft)", multiplier: 1.8, timeline: "4 - 6 weeks" },
   ],
+  mountings: [
+    { label: "Tractor Mount (with coupling)", priceInr: 0 },
+    { label: "Pickup / Mini-Truck Frame", priceInr: 8000 },
+    { label: "Hand-Pulled Temple Wheels", priceInr: 12000 },
+  ],
   addOns: [
     { label: "LED Lighting & Battery Setup", priceInr: 15000 },
     { label: "Hydraulic Disc Brake System", priceInr: 18000 },

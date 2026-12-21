@@ -1,61 +1,64 @@
 import { Link } from "react-router-dom"
-import { Calculator, Sparkles, ArrowRight, CheckCircle2 } from "lucide-react"
+import { Calculator, ArrowRight, Check } from "lucide-react"
 import { useTranslation } from "../i18n/LanguageContext"
 
 export default function HomeEstimatorTeaser() {
   const { lang } = useTranslation()
-
   const isMr = lang === "mr"
 
   const features = isMr
-    ? ["आकार व लांबीनुसार खर्च", "४ किंवा ६ चाकी पर्याय", "साऊंड व लाईटिंग सोय", "झटपट WhatsApp कोटेशन"]
-    : ["Custom Size & Dimensions", "4 or 6 Heavy Duty Wheels", "Integrated Light & Sound", "Instant WhatsApp Quote"]
+    ? [
+        "रथाचा प्रकार व उंची (६ ते १४+ फूट)",
+        "ट्रॅक्टर / पिकअप / मंदिर चाके पर्याय",
+        "हायड्रोलिक ब्रेक्स, LED व पितळी नक्षीकाम",
+        "प्रिंट करण्यायोग्य व WhatsApp कोटेशन",
+      ]
+    : [
+        "Chariot type & dimensions (6 to 14+ ft)",
+        "Tractor, pickup or hand-pulled mounting",
+        "Hydraulic brakes, LED & brass detailing",
+        "Printable & shareable WhatsApp quote",
+      ]
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-amber-500/10 via-amber-400/5 to-amber-600/10 py-10 sm:py-16 border-y border-amber-200/80">
-      <div className="pattern-overlay absolute inset-0 opacity-15" />
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="glass-panel card-shine reveal-zoom relative rounded-3xl border border-amber-300/70 p-6 sm:p-10 lg:p-12 shadow-xl lg:flex lg:items-center lg:justify-between">
-          
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/60 bg-amber-500/15 px-3.5 py-1 text-xs font-bold text-amber-800 shadow-2xs">
-              <Sparkles className="h-3.5 w-3.5 text-amber-600 animate-pulse" />
-              <span>{isMr ? "नवीन सोय: ऑनलाइन कॅल्क्युलेटर" : "New Feature: Online Estimator"}</span>
-            </div>
-
-            <h2 className="font-display mt-3.5 text-xl font-extrabold text-slate-900 sm:text-3xl lg:text-4xl leading-tight">
+    <section className="bg-[#2b1e1a] py-16 text-[#faf7f2] sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid items-center gap-8 rounded-lg border border-[#4a3730] bg-[#1f1916] p-7 sm:p-10 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#d1a34b]">
+              {isMr ? "ऑनलाइन अंदाजपत्रक" : "Online Cost Estimator"}
+            </p>
+            <h2 className="font-display mt-2 text-2xl font-bold leading-tight text-white sm:text-3xl">
               {isMr
-                ? "तुमच्या रथाचा अंदाजे खर्च काही सेकंदात मोजा!"
-                : "Estimate Your Custom Rath Project Cost In Seconds"}
+                ? "तुमच्या रथाचा अंदाजे खर्च काही सेकंदात तपासा"
+                : "Plan Your Rath Budget Before Calling"}
             </h2>
-
-            <p className="font-devanagari mt-2.5 text-xs sm:text-base text-slate-600 leading-relaxed">
+            <p className="font-devanagari mt-3 max-w-2xl text-sm leading-relaxed text-[#cfc2b0]">
               {isMr
-                ? "मंदिर, दिंडी किंवा पायी यात्रेसाठी रथाचा प्रकार, चाके, छत आणि रोषणाई निवडून अचूक व पारदर्शक खर्च अंदाज मिळवा."
-                : "Select chariot type, wheel configuration, roof dome, and illumination to get an instant itemized estimate tailored for your temple or mandal."}
+                ? "रथाचा प्रकार, आकार, वाहन फिटिंग आणि सुविधा निवडून मंडळ समितीसाठी लगेच अंदाजे कोटेशन व कालावधी मिळवा."
+                : "Choose chariot type, height, vehicle mounting, and fittings to get an instant ballpark estimate and timeline for your committee."}
             </p>
 
-            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3.5">
+            <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {features.map((feat) => (
-                <div key={feat} className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 transition hover:text-amber-800">
-                  <CheckCircle2 className="h-4 w-4 text-amber-600 shrink-0" />
-                  <span>{feat}</span>
-                </div>
+                <li key={feat} className="flex items-center gap-2 text-xs text-[#e6dccd] sm:text-sm">
+                  <Check className="h-4 w-4 shrink-0 text-[#d1a34b]" />
+                  <span className="font-devanagari">{feat}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
-          <div className="mt-6 shrink-0 lg:mt-0">
+          <div className="lg:col-span-4 lg:text-right">
             <Link
               to="/services#estimator"
-              className="btn-interactive inline-flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold text-slate-950 shadow-lg shadow-amber-500/25 hover:from-amber-400 hover:to-amber-500 sm:w-auto active:scale-95"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#b47b21] px-6 py-3.5 text-sm font-semibold text-[#1f1916] transition-colors hover:bg-[#cb9436] lg:w-auto"
             >
-              <Calculator className="h-5 w-5" />
-              <span>{isMr ? "अंदाजपत्रक सुरू करा" : "Launch Estimator"}</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <Calculator className="h-4 w-4" />
+              <span>{isMr ? "अंदाजपत्रक सुरू करा" : "Open Estimator"}</span>
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-
         </div>
       </div>
     </section>

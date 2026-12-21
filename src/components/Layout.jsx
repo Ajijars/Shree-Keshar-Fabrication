@@ -1,3 +1,8 @@
+/**
+ * @file src/components/Layout.jsx
+ * @description Master public layout shell with skip navigation, header, footer, and utilities.
+ */
+
 import { Outlet } from "react-router-dom"
 import Navbar from "./Navbar"
 import Footer from "./Footer"
@@ -13,10 +18,18 @@ export default function Layout() {
 
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-md focus:bg-[#5c1d18] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       <ScrollProgressBar />
       <ScrollToTop />
       <Navbar />
-      <Outlet />
+      <div id="main-content" tabIndex={-1} className="outline-none">
+        <Outlet />
+      </div>
       <Footer />
       <WhatsAppFloat />
       <BackToTopButton />
@@ -24,4 +37,3 @@ export default function Layout() {
     </>
   )
 }
-
