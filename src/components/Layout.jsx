@@ -3,6 +3,7 @@
  * @description Master public layout shell with skip navigation, header, footer, and utilities.
  */
 
+import { Suspense } from "react"
 import { Outlet } from "react-router-dom"
 import Navbar from "./Navbar"
 import Footer from "./Footer"
@@ -28,7 +29,19 @@ export default function Layout() {
       <ScrollToTop />
       <Navbar />
       <div id="main-content" tabIndex={-1} className="outline-none">
-        <Outlet />
+        <Suspense
+          fallback={
+            <div
+              role="status"
+              aria-live="polite"
+              className="flex min-h-[60vh] items-center justify-center bg-[#faf7f2] px-4 py-24 text-sm font-medium text-[#6f6459]"
+            >
+              Loading…
+            </div>
+          }
+        >
+          <Outlet />
+        </Suspense>
       </div>
       <Footer />
       <WhatsAppFloat />
